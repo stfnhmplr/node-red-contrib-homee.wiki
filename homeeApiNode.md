@@ -1,5 +1,3 @@
-# homeeApi Node
-
 Der erste Node ermöglicht die Abfrage und das Steuern von Geräten in Deinem homee. Per Drag and Drop kann der Node auf die Arbeitsfläche gezogen werden. Vor der ersten Nutzung muss der Node konfiguriert werden. Mit einem Doppelklick auf den Node können die Einstellungen aufgerufen werden.
 
 Hier ist zunächst nur ein Feld sichtbar. Über das Stiftsymbol lassen sich die Daten deines physischen homees eintragen. 

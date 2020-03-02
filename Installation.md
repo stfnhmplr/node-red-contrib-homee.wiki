@@ -1,5 +1,3 @@
-# Installation
-
 ## Voraussetzungen
 Zur Nutzung des Plugins ist eine Node-RED Installation notwendig. Die Installation kann z.B. auf einem Raspberry Pi oder einem anderen ständig laufenden Gerät erfolgen. Dank Docker ist die Installation z.B. auch auf einem aktuelles NAS möglich. Eine detaillierte Anleitung gibt es auf der offiziellen [Node-RED Seite](https://nodered.org/docs/getting-started/)
 

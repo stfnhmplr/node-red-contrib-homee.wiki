@@ -1,5 +1,3 @@
-# homeeDevice Node
-
 Der zweite Node des Plugins ermöglicht das Erstellen von virtuellen Geräten über einen virtuellen homee. Die virtuellen Geräte können über die homee-in-homee Funktion in den physichen homee integriert werden. Somit können nahezu alle Geräte die bisher nicht unterstützt wurden und eine Node-RED Schnittstelle haben, angelernt werden.
 
 Der Node lässt sich auf der Arbeitsfläche ebenfalls mit einem Doppelklick zur Konfiguration öffnen. Hier fällt die Konfiguration deutlich umfangreicher aus.
