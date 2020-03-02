@@ -1,1 +1,11 @@
-Welcome to the node-red-contrib-homee wiki!
+Willkommen zum node-red-contrib-homee Wiki!
+
+Wir wollen hier einen kleinen Überblick über die Funktionen des Node-RED Plugins geben. Das Wiki befindet sich noch im Aufbau. Wer unterstützen möchte, kann sich gerne melden.
+
+## Inhaltsverzeichnis
+- [[Installation|Installation]]
+- [[homee API|homeeApiNode]]
+- [[homee Device|homeeDeviceNode]]
+
+
+

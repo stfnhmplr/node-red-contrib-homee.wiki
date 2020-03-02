@@ -1,0 +1,43 @@
+# homeeApi Node
+
+Der erste Node ermöglicht die Abfrage und das Steuern von Geräten in Deinem homee. Per Drag and Drop kann der Node auf die Arbeitsfläche gezogen werden. Vor der ersten Nutzung muss der Node konfiguriert werden. Mit einem Doppelklick auf den Node können die Einstellungen aufgerufen werden.
+
+Hier ist zunächst nur ein Feld sichtbar. Über das Stiftsymbol lassen sich die Daten deines physischen homees eintragen. 
+
+- **Name:** Ein beliebiger Name.
+- **IP/Host:** Die IP-Adresse des homee oder die homee-ID. Bei Eingabe der homee-ID erfolgt die Kommunikation über die Cloud, bei Eingabe der IP erfolgt die Kommunikation ausschließlich im lokalen Netzwerk.
+- **Username:** Der Benutzername zum Zugriff auf den homee. Der User kann ein extra Benutzer sein, allerdings wird ein *großer homee User* benötigt.
+- **Password:** Das Passwort des Benutzers.
+
+**Sicherheitshinweis zu Benutzername und Passwort:** Die Daten werden in Node-RED als *Credentials* behandelt. Sie werden in Node-RED verschlüsselt abgelegt und beim Export von Flows nicht mit exportiert.
+
+## Empfang von Daten
+Der homeeApi-Node kann beliebig oft verwendet werden. Er besitzt sowohl einen Ein- als auch einen Ausgang. Über den Ausgang können die Daten, welche von homee gesendet werden, empfangen werden.
+
+Die Kommunikation läuft über einen so genannten Websocket. Die Anmeldung am Websocket übernimmt das Plugin im Hintergrund. homee versendet automatisch alle relevanten Änderungen (z.B. eine Attributwertänderungen wenn ein Gerät an- oder ausgeschaltet wird) an die über den Websocket angemeldeten Geräte. Daher ist eine manuelle Abfrage von Werte am homee eigentlich nicht erforderlich.
+
+Um zu sehen, welche Daten homee sendet, kann ein DEBUG-Node angeschlossen werden. Nach einem Deploy können die Nachrichten von homee in der rechten Seitenleiste betrachtet werden. Diese Informationen können beispielsweise mit einer Funktion verarbeitet werden.
+
+## Senden von Befehlen an homee
+Der Eingang am Node kann für den Versand von Befehlen genutzt werden. So können z.B. Homeegramme ausgelöst oder Geräte geschaltet werden. Hier sind die IDs der Geräte und Attribute aus homee als Parameter anzugeben. Der Befehl muss als String (Text) an den Eingang versandt werden, z.B. mit Hilfe eines Inject-Nodes oder aus einer Funktion heraus.
+
+Wir wollen hier keine vollständige Liste von möglichen Befehlen bereitstellen, aber die nachfolgenden Beispiele und viele Threads im [Forum](https://community.hom.ee) bieten einen guten Einstieg. 
+
+**Hinweis:** Die in geschweiften Klammern angegebenen Ausdrücke müssen mitsamt den Klammern durch den jeweiligen Wert ersetzt werden.
+
+### Schalten eines Geräts
+```
+PUT:nodes/{NODE_ID}/attributes/{ATTRIBUTE_ID}?target_value={TARGET_VALUE}
+```
+
+### Abspielen eines Homegrams
+```
+PUT:homeegrams/{HOMEEGRAM_ID}?play=1
+```
+
+## Globaler Kontext
+Wie oben erwähnt sollte kein ständiges polling, also ein Abfragen von Werten im bestimmten Intervallen, erfolgen. Die ständige Abfrage von Werten bindet unnötigerweise Rechenleistung des homee-Brains und ist aufgrund der Websocket Verbindung nicht notwendig.
+
+Um die Arbeit mit bestehenden Werten zu erleichtern, stellt das Plugin die Daten zu Geräten und Attributen über den globalen Kontext in Node-RED zur Verfügung. Darüber lassen sich die aktuellen Zustände von Geräten und deren Attributen ohne direkte Abfrage beim homee auslesen und verarbeiten. So können die Geräte im globalen Kontext mit dem Schlüssel `homee.nodes` abgefragt werden.
+
+Weitere Informationen zur Nutzung des Kontext in Node-RED gibt es unter [https://nodered.org/docs/user-guide/context](https://nodered.org/docs/user-guide/context)
