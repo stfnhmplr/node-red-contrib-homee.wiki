@@ -7,5 +7,5 @@ Wir wollen hier einen kleinen Überblick über die Funktionen des Node-RED Plugi
 - [[homee API|homeeApiNode]]
 - [[homee Device|homeeDeviceNode]]
 
-
-
+## Video Tutorials
+Auf YouTube stehen inzwischen auch einige gute [Video Tutorials](https://www.youtube.com/channel/UCUJyR-uK4m3KtLLRrKfUPwg) bereit. Dort kann man den Workflow bei der Nutzung des Plugins anhand zahlreicher Beispiele nachvollziehen.
