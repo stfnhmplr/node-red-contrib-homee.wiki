@@ -78,6 +78,7 @@ Wird ein virtuelles Gerät von homee geschaltet, gibt der Node des Geräts eine 
 {
 	"attributeId": 10,
 	"targetValue": 1
+}
 ```
 
 Diese Nachricht gibt die Attribut-ID (das Gerät kann ja aus mehreren Attributen bestehen) und den Sollwert der Eigenschaft an. 
@@ -85,13 +86,30 @@ Diese Nachricht gibt die Attribut-ID (das Gerät kann ja aus mehreren Attributen
 Die Nachricht wird automatisch bestätigt, so dass homee davon ausgeht, dass die Wertänderung korrekt erfolgt ist.
 
 ## Senden von Änderungen
-
-Das senden von Änderungen erfordert den Versand einer Nachricht mit einem Payload im JSON-Format. Die Struktur des Payloads muss dabei wie folgt aussehen:
+Das senden von Änderungen erfordert den Versand einer Nachricht mit einem Payload im JSON-Format. Die Struktur des Payloads muss beispielsweise für eine Attributänderung wie folgt aussehen:
 
 ```JSON
-{ "id": 10, "value": 1 }
+{ 
+	"attribute": {
+		"id": 10,
+		"value": 1 
+	}
+}
 ```
 
 Diese Nachricht kann z.B. über einen Inject-Node oder aus einer Funktion an den homee Device Node versandt werden. Wichtig ist, dass es sich um einen Payload mit einem korrekt formatierten JSON handelt, der Ausdruck darf also z.B. nicht als Text versandt werden. Außerdem müssen sowohl die ID als auch der Wert von `value` als Zahl übertragen werden. 
 
 Im obigen Beispiel wird dem Attribut mit der ID 10 der Wert 1 zugewiesen.
+
+**Hinweis:** Die alte Syntax im Format `{ "id": 10, "value": 1 }` wird aktuell auch noch unterstützt, aber in einer der nächsten Versionen entfernt.
+
+### Änderung des Gerätestatus
+Der Status eines Geräts kann verschiedene Werte annehmen. Mit Version 0.4.0 des Plugins kann der State des Plugins mit Hilfe einer Nachricht verändert werden.
+
+```JSON
+{
+	"state": 1
+}
+``` 
+
+Diese Nachricht, ebenfalls im JSON Format, wird auch an den homee Device Node versandt. Mit dem Wert `1` wird der Status auf verfügbar gesetzt, der Wert `2` setzt den Status auf nicht verfügbar. Das Gerät wird dann in homee deaktiviert und lässt sich nicht mehr schalten.
