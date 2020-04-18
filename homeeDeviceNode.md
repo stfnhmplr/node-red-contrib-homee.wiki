@@ -9,7 +9,7 @@ Pro Host auf dem Node-RED läuft ist nur ein einziger virtueller homee möglich,
 Die übrigen Felder:
 
 - **Name:** Ein frei wählbarer Name für das Gerät, z.B. Schreibtischlampe
-- **Node-ID:** Die Node-ID ist eine Zahl größer 0. Bei der Anlage von mehreren Geräten darf diese ID innerhalb des virtuellen homees nur einmalig verwendet werden.
+- **Node-ID:** Die Node-ID ist eine Zahl größer 0. Bei der Anlage von mehreren Geräten darf diese ID innerhalb des virtuellen homees nur einmalig verwendet werden. Seit Version 0.5.0 kann die Node-ID zusätzlich im Titel des Nodes angezeigt werden.
 - **Profile:** Das Profil ist der Gerätetyp des virtuellen Gerätes. Hier ist eine Liste mit sämtlichen bekannten Geräten hinterlegt.
 - **Icon:** Wie beim Profil kann hier aus einer Liste ein Icon für das Gerät gewählt werden. Bei der Wahl von *default* wird das Standard-Icon für den Gerätetyp verwendet.
 - **Attributes:** Die Attribute bilden die Eigenschaften des Geräts ab. Dies ist der aufwendigste Teil der Konfiguration. Hier empfiehlt es sich auf die vielen Beispiele im [deutschsprachigen Forum](https://community.hom.ee) bzw. im extra dafür eingerichteten [Github Repository](https://github.com/homeean/node-red-contrib-homee-flows) zurückzugreifen. Die Attribute folgen einem festen Schema, welches nachfolgend erläutert wird.
@@ -103,6 +103,24 @@ Im obigen Beispiel wird dem Attribut mit der ID 10 der Wert 1 zugewiesen.
 
 **Hinweis:** Die alte Syntax im Format `{ "id": 10, "value": 1 }` wird aktuell auch noch unterstützt, aber in einer der nächsten Versionen entfernt.
 
+### Mehrere Attribute gleichzeitig ändern
+Mit Version 0.5.0 ist es möglich, mehrere Attribute gleichzeitig zu ändern. Dazu muss die an den Device-Node gesandte Nachricht wie folgt aufgebaut sein.
+
+```JSON
+{
+    "attributes": [
+        {
+            "id": 10,
+            "value": 0
+        },
+        {
+            "id": 11,
+            "value": 250
+        }
+    ]
+}
+```
+
 ### Änderung des Gerätestatus
 Der Status eines Geräts kann verschiedene Werte annehmen. Mit Version 0.4.0 des Plugins kann der State des Plugins mit Hilfe einer Nachricht verändert werden.
 
@@ -113,3 +131,21 @@ Der Status eines Geräts kann verschiedene Werte annehmen. Mit Version 0.4.0 des
 ``` 
 
 Diese Nachricht, ebenfalls im JSON Format, wird auch an den homee Device Node versandt. Mit dem Wert `1` wird der Status auf verfügbar gesetzt, der Wert `2` setzt den Status auf nicht verfügbar. Das Gerät wird dann in homee deaktiviert und lässt sich nicht mehr schalten.
+
+## Speichern von Daten
+Mit Version 0.5.0 lassen sich optional einige Daten der Attribute persistieren. In Node-RED erfolgen die Änderungen (z.B. Attributänderungen bei einem virtuellen Gerät) als Standard nur im Speicher und gehen so bei einem Deploy oder einem Neustart von Node-RED verloren.
+
+Um das Speichern von Daten zu ermöglichen müssen die Einstellungen von Node-RED angepasst werden. In der `settings.js` muss ein neuer contextStorage mit dem Namen `homeeStore` angelegt werden.
+
+```js
+contextStorage: {
+  default: {
+        module: "memory",
+      },
+   homeeStore: {
+       module: "localfilesystem",
+   }
+},
+```
+
+Durch den Wert `localfilesystem` werden die Zustände alle 30 Sekunden auf den Speicher (z.B. die SD-Karte) geschrieben und stehen auch nach einem Neustart wieder zur Verfügung. Weitere Informationen und Konfigurationsparameter findet man in der [Node-RED Dokumentation](https://nodered.org/docs/api/context/store/localfilesystem).
