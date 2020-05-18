@@ -48,7 +48,7 @@ Die Eigenschaften des Attributs werden wie folgt definiert:
 - **id:** Die ID des Attributes. Sie muss über alle Attribute aller Geräte einzigartig sein.
 - **node_id:** Die Node-ID des Geräts die zuvor vergeben wurde.
 - **instance:** Die Instanz ist meistens 0. Bei Geräten mit mehrere Attributen eines Typs (z.B. zwei An/Aus Schalter bei einem Double-Switch) muss die Instanz hochgezählt werden.
-- **minimum:** Der minimale Wert, welchen das Attribut annehmen kann. 
+- **minimum:** Der minimale Wert, welchen das Attribut annehmen kann.
 - **maximum:** Der maximale Wert, welchen das Attribut annehmen kann.
 - **current_value:** Der aktuelle Wert des Attributs. Muss zwischen Minimum und Maximum (Die Min und Max Werte sind jeweils eingeschlossen) liegen.
 - **target_value:** Der Zielwert für das Attribut. Das ist der Wert der verändert wird. Nach erfolgter Schaltung bzw. Aktualisierung des Wertes wird current_value von homee ebenfalls angepasst. Beispiel: Bei Veränderung der Temperatur dauert es etwas, bis das Thermostat die Änderung umgesetzt hat.
@@ -65,7 +65,7 @@ Die Eigenschaften des Attributs werden wie folgt definiert:
 - **data:** Ein Text.
 
 ## Anmelden der Geräte in homee
-Zur Anmeldung der Geräte ist nur der Brain-Cube erforderlich. Die virtuellen Geräte werden über die homee-in-homee Integration (unter dem Funkstandard WLAN) eingebunden. Nach der Auswahl von homee-in-homee werden die oben vergebenen Daten, bestehend aus der homee ID, dem Benutzernamen und dem Passwort abgefragt. 
+Zur Anmeldung der Geräte ist nur der Brain-Cube erforderlich. Die virtuellen Geräte werden über die homee-in-homee Integration (unter dem Funkstandard WLAN) eingebunden. Nach der Auswahl von homee-in-homee werden die oben vergebenen Daten, bestehend aus der homee ID, dem Benutzernamen und dem Passwort abgefragt.
 
 **Sicherheitshinweis zu Benutzername und Passwort:** Die Daten werden in Node-RED als *Credentials* behandelt. Sie werden in Node-RED verschlüsselt abgelegt und beim Export von Flows nicht mit exportiert.
 
@@ -81,7 +81,7 @@ Wird ein virtuelles Gerät von homee geschaltet, gibt der Node des Geräts eine 
 }
 ```
 
-Diese Nachricht gibt die Attribut-ID (das Gerät kann ja aus mehreren Attributen bestehen) und den Sollwert der Eigenschaft an. 
+Diese Nachricht gibt die Attribut-ID (das Gerät kann ja aus mehreren Attributen bestehen) und den Sollwert der Eigenschaft an.
 
 Die Nachricht wird automatisch bestätigt, so dass homee davon ausgeht, dass die Wertänderung korrekt erfolgt ist.
 
@@ -89,15 +89,15 @@ Die Nachricht wird automatisch bestätigt, so dass homee davon ausgeht, dass die
 Das senden von Änderungen erfordert den Versand einer Nachricht mit einem Payload im JSON-Format. Die Struktur des Payloads muss beispielsweise für eine Attributänderung wie folgt aussehen:
 
 ```JSON
-{ 
+{
 	"attribute": {
 		"id": 10,
-		"value": 1 
+		"value": 1
 	}
 }
 ```
 
-Diese Nachricht kann z.B. über einen Inject-Node oder aus einer Funktion an den homee Device Node versandt werden. Wichtig ist, dass es sich um einen Payload mit einem korrekt formatierten JSON handelt, der Ausdruck darf also z.B. nicht als Text versandt werden. Außerdem müssen sowohl die ID als auch der Wert von `value` als Zahl übertragen werden. 
+Diese Nachricht kann z.B. über einen Inject-Node oder aus einer Funktion an den homee Device Node versandt werden. Wichtig ist, dass es sich um einen Payload mit einem korrekt formatierten JSON handelt, der Ausdruck darf also z.B. nicht als Text versandt werden. Außerdem müssen sowohl die ID als auch der Wert von `value` als Zahl übertragen werden.
 
 Im obigen Beispiel wird dem Attribut mit der ID 10 der Wert 1 zugewiesen.
 
@@ -128,7 +128,7 @@ Der Status eines Geräts kann verschiedene Werte annehmen. Mit Version 0.4.0 des
 {
 	"state": 1
 }
-``` 
+```
 
 Diese Nachricht, ebenfalls im JSON Format, wird auch an den homee Device Node versandt. Mit dem Wert `1` wird der Status auf verfügbar gesetzt, der Wert `2` setzt den Status auf nicht verfügbar. Das Gerät wird dann in homee deaktiviert und lässt sich nicht mehr schalten.
 
@@ -149,3 +149,13 @@ contextStorage: {
 ```
 
 Durch den Wert `localfilesystem` werden die Zustände alle 30 Sekunden auf den Speicher (z.B. die SD-Karte) geschrieben und stehen auch nach einem Neustart wieder zur Verfügung. Weitere Informationen und Konfigurationsparameter findet man in der [Node-RED Dokumentation](https://nodered.org/docs/api/context/store/localfilesystem).
+
+### Speicher unter ioBroker und Docker
+
+Aktuell funktioniert das Speichern der Zustände in Docker und ioBroker nicht ohne weiteres. Folgende Workarounds können genutzt werden:
+- Der Docker Container in dem Node-RED läuft muss mit `docker kill --signal=SIGINT <container>` beendet werden, damit der Speichervorgang ausgeführt wird. `<container>` muss dabei durch den richtigen Containernamen oder die Container-ID ersetzt werden.
+- Ihr legt einen Flow zur Beendigung von Node-RED an und startet erst im Anschluss den Container neu.
+  ```
+  [{"id":"160af036.51897","type":"inject","z":"543e0450.b46e2c","name":"","topic":"","payload":"","payloadType":"date","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":180,"y":360,"wires":[["cf6c0df5.4c121"]]},{"id":"cf6c0df5.4c121","type":"exec","z":"543e0450.b46e2c","command":"kill -SIGINT 1","addpay":true,"append":"","useSpawn":"false","timer":"","oldrc":false,"name":"Node-RED Shutdown","x":380,"y":360,"wires":[[],[],[]]}]
+  ```
+  Die Zahl `1` am Ende des Befehls muss ggf. durch die richtige Prozess-ID ersetzt werden. Diese findet man z.B. mit dem Unix-Befehl `top`.
