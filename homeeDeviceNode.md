@@ -132,6 +132,19 @@ Der Status eines Geräts kann verschiedene Werte annehmen. Mit Version 0.4.0 des
 
 Diese Nachricht, ebenfalls im JSON Format, wird auch an den homee Device Node versandt. Mit dem Wert `1` wird der Status auf verfügbar gesetzt, der Wert `2` setzt den Status auf nicht verfügbar. Das Gerät wird dann in homee deaktiviert und lässt sich nicht mehr schalten.
 
+### Änderungen des Data-Attributes zur Laufzeit
+Mit Version 0.6.0 kann auch das Data-Attribut zur Laufzeit geändert werden. Dazu ist eine Nachricht mit folgender Syntax notwendig:
+```JSON
+{
+	"attribute": {
+		"id": 10,
+    "data": "content",
+		"value": 1
+  }
+}
+```
+
+
 ## Speichern von Daten
 Mit Version 0.5.0 lassen sich optional einige Daten der Attribute persistieren. In Node-RED erfolgen die Änderungen (z.B. Attributänderungen bei einem virtuellen Gerät) als Standard nur im Speicher und gehen so bei einem Deploy oder einem Neustart von Node-RED verloren.
 
