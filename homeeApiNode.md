@@ -6,7 +6,7 @@ Hier ist zunächst nur ein Feld sichtbar. Über das Stiftsymbol lassen sich die 
 - **IP/Host:** Die IP-Adresse des homee oder die homee-ID. Bei Eingabe der homee-ID erfolgt die Kommunikation über die Cloud, bei Eingabe der IP erfolgt die Kommunikation ausschließlich im lokalen Netzwerk.
 - **Username:** Der Benutzername zum Zugriff auf den homee. Der User kann ein extra Benutzer sein, allerdings wird ein *großer homee User* benötigt.
 - **Password:** Das Passwort des Benutzers.
-- **Globaler Kontext:** Das Plugin bietet die Möglichkeit, die Daten in den [globalen Kontext von Node-RED](https://nodered.org/docs/user-guide/context) zu übertragen. Damit steht immer eine aktuelle Version des Zustands lokal zur Verfügung. Weitere Infos siehe unten.
+- **Globaler Kontext:** Das Plugin bietet die Möglichkeit, die Daten in den [globalen Kontext von Node-RED](https://nodered.org/docs/user-guide/context) zu übertragen. Damit steht immer eine aktuelle Version des Zustands lokal zur Verfügung. Weitere Infos siehe unten. **Achtung:** Bei einem Update von einer älteren Version als der 0.6.0 muss die Funktion einmalig neu aktiviert werden.
 
 **Sicherheitshinweis zu Benutzername und Passwort:** Die Daten werden in Node-RED als *Credentials* behandelt. Sie werden in Node-RED verschlüsselt abgelegt und beim Export von Flows nicht mit exportiert.
 

@@ -9,3 +9,6 @@ Wir wollen hier einen kleinen Überblick über die Funktionen des Node-RED Plugi
 
 ## Video Tutorials
 Auf YouTube stehen inzwischen auch einige gute [Video Tutorials](https://www.youtube.com/channel/UCUJyR-uK4m3KtLLRrKfUPwg) bereit. Dort kann man den Workflow bei der Nutzung des Plugins anhand zahlreicher Beispiele nachvollziehen.
+
+## Updates
+Eine Übersicht der erfolgten Änderungen sind im [Changelog](https://github.com/stfnhmplr/node-red-contrib-homee/blob/master/CHANGELOG.md) zu finden.
