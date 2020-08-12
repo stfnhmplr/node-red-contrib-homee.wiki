@@ -163,9 +163,9 @@ contextStorage: {
 
 Durch den Wert `localfilesystem` werden die Zustände alle 30 Sekunden auf den Speicher (z.B. die SD-Karte) geschrieben und stehen auch nach einem Neustart wieder zur Verfügung. Weitere Informationen und Konfigurationsparameter findet man in der [Node-RED Dokumentation](https://nodered.org/docs/api/context/store/localfilesystem).
 
-### Speicher unter ioBroker und Docker
+### Speicher mit ioBroker und Docker
 
-Aktuell funktioniert das Speichern der Zustände in Docker und ioBroker nicht ohne weiteres. Folgende Workarounds können genutzt werden:
+Das Speichern der Zustände in Docker und ioBroker funktioniert bis zur Node-RED Version `1.1` nicht ohne weiteres. Folgende Workarounds können genutzt werden:
 - Der Docker Container in dem Node-RED läuft muss mit `docker kill --signal=SIGINT <container>` beendet werden, damit der Speichervorgang ausgeführt wird. `<container>` muss dabei durch den richtigen Containernamen oder die Container-ID ersetzt werden.
 - Ihr legt einen Flow zur Beendigung von Node-RED an und startet erst im Anschluss den Container neu.
   ```
