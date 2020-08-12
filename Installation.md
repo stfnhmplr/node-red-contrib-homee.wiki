@@ -19,3 +19,10 @@ Mit dem Befehl wir automatisch die aktuellste Version des Plugins installiert.
 
 ## Die ersten Schritte
 Nach der Installation findet man in der linken Seitenleiste zwei Nodes, welche die Kommunikation mit homee ermöglichen. Das Plugin bietet grundsätzlich zwei Möglichkeiten: Die Nutzung der [[homee-API|homeeApiNode]] zur Kommunikation mit eurem physischen homee und die Erstellung eines [[virtuellen Gerätes|homeeDeviceNode]] um es in eurem physischen homee anzulernen.
+
+## Hinweise zu Docker
+Wenn Node-RED nicht im *network_mode* `host` ausgeführt wird, müssen zusätzlich zum Port `1880` für Node-RED noch folgende Ports gemappt werden:
+- `7681:7681`
+- `"15263:15263/udp"`
+
+Ohne die Angabe der Ports lässt sich der virtuelle homee nicht nutzen.
