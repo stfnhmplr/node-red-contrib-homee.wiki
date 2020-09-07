@@ -85,10 +85,10 @@ Das senden von Änderungen erfordert den Versand einer Nachricht mit einem Paylo
 
 ```JSON
 {
-	"attribute": {
-		"id": 10,
-		"value": 1
-	}
+  "attribute": {
+  	"id": 10,
+  	"value": 1
+  }
 }
 ```
 
@@ -103,16 +103,16 @@ Mit Version 0.5.0 ist es möglich, mehrere Attribute gleichzeitig zu ändern. Da
 
 ```JSON
 {
-    "attributes": [
-        {
-            "id": 10,
-            "value": 0
-        },
-        {
-            "id": 11,
-            "value": 250
-        }
-    ]
+  "attributes": [
+    {
+      "id": 10,
+      "value": 0
+    },
+    {
+      "id": 11,
+      "value": 250
+    }
+  ]
 }
 ```
 
@@ -147,11 +147,11 @@ Um das Speichern von Daten zu ermöglichen müssen die Einstellungen von Node-RE
 ```js
 contextStorage: {
   default: {
-        module: "memory",
-      },
-   homeeStore: {
-       module: "localfilesystem",
-   }
+    module: "memory",
+  },
+    homeeStore: {
+    module: "localfilesystem",
+  }
 },
 ```
 
