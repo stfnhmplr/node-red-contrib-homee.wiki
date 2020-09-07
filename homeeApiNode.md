@@ -17,6 +17,12 @@ Die Kommunikation läuft über einen so genannten Websocket. Die Anmeldung am We
 
 Um zu sehen, welche Daten homee sendet, kann ein DEBUG-Node angeschlossen werden. Nach einem Deploy können die Nachrichten von homee in der rechten Seitenleiste betrachtet werden. Diese Informationen können beispielsweise mit einer Funktion verarbeitet werden.
 
+### Nachrichtenfilter
+Um nur bestimmte Nachrichten zu empfangen, bietet der API-Node ab Version 0.7.0 eine Filtermöglichkeit für Nachrichten.
+- Nach Nachrichtentyp: Hier kann ausgewählt werden, welche Nachrichten vom Node weitergeleitet werden sollen. Ist kein Feld aktiviert, werden alle Nachrichten durchgelassen.
+- Node-ID: Durch die Angabe einer Node-ID kann die Weitergabe von Nachrichten auf ein bestimmtes Gerät beschränkt werden.
+- Attribut-ID: Die Angabe einer eindeutigen Attribut-ID führt dazu, dass nur Nachrichten zu einem Attribut weitergegeben werden.
+
 ## Senden von Befehlen an homee
 Der Eingang am Node kann für den Versand von Befehlen genutzt werden. So können z.B. Homeegramme ausgelöst oder Geräte geschaltet werden. Hier sind die IDs der Geräte und Attribute aus homee als Parameter anzugeben. Der Befehl muss als String (Text) an den Eingang versandt werden, z.B. mit Hilfe eines Inject-Nodes oder aus einer Funktion heraus.
 

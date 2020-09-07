@@ -15,54 +15,49 @@ Die übrigen Felder:
 - **Attributes:** Die Attribute bilden die Eigenschaften des Geräts ab. Dies ist der aufwendigste Teil der Konfiguration. Hier empfiehlt es sich auf die vielen Beispiele im [deutschsprachigen Forum](https://community.hom.ee) bzw. im extra dafür eingerichteten [Github Repository](https://github.com/homeean/node-red-contrib-homee-flows) zurückzugreifen. Die Attribute folgen einem festen Schema, welches nachfolgend erläutert wird.
 
 ## Attribute
-Die Attribute eins virtuellen Geräts müssen im JSON-Format angegeben werden, genauer gesagt als Array von Objekten (auch Collection genannt), wobei ein Objekt einem Attribut entspricht. Ein Gerät kann also mehrere Attribute, z.B. einen An/Aus Status und einen Verbrauchswert besitzen.
+Jedes virtuelle Gerät verfügt über verschiedene Eigenschaften (Attribute), welche die Funktion bestimmen. So hat ein Temperatursensor z.B. ein Attribut *Temperatur* und ein Schalter das Attribut *An/Aus*. Ein Gerät kann mehrere Attribute haben. Ein schaltbarer Zwischenstecker hat z.B. neben dem *An/Aus* Attribut noch ein Attribut *Aktueller Verbrauch*.
 
-Die Notation einer Collection folgt dem Schema `[{}, {}, ... ]`
-Ein Beispiel für ein gültiges Attribut ist der folgende Code-Schnipsel:
+Die Attribute werden seit Version 0.7.0 über eine Liste verwaltet. Zunächst muss dem Attribut eine eindeutige ID zugewiesen werden. Über ein Dropdown Menü wird anschließend der gewünschte Attributtyp gewählt. Nach der Auswahl versucht das Plugin ein passendes Attribut-Template zu finden, aus welchem die restlichen Werte vorausgewählt werden. Wird kein Template gefunden, erscheint ein entsprechender Hinweis.
 
-```
-[{
-    "id": 10,
-    "node_id": 10,
-    "instance": 0,
-    "minimum": 0,
-    "maximum": 1,
-    "current_value": 0,
-    "target_value": 0,
-    "last_value": 0,
-    "unit": "",
-    "step_value": 1,
-    "editable": 1,
-    "type": 1,
-    "state": 1,
-    "last_changed": 12345555,
-    "changed_by": 1,
-    "changed_by_id": 0,
-    "based_on": 1,
-    "data": ""
-}]
-```
+Über den *Expertenmodus* (das Stiftsymbol) können die vorgeschlagenen Werte des Attributs abgeändert werden. Dazu öffnet sich ein Editor, in dem die Parameter im JSON-Format angegeben werden können.
 
-Die Eigenschaften des Attributs werden wie folgt definiert:
-
-- **id:** Die ID des Attributes. Sie muss über alle Attribute aller Geräte einzigartig sein.
-- **node_id:** Die Node-ID des Geräts die zuvor vergeben wurde.
 - **instance:** Die Instanz ist meistens 0. Bei Geräten mit mehrere Attributen eines Typs (z.B. zwei An/Aus Schalter bei einem Double-Switch) muss die Instanz hochgezählt werden.
 - **minimum:** Der minimale Wert, welchen das Attribut annehmen kann.
 - **maximum:** Der maximale Wert, welchen das Attribut annehmen kann.
 - **current_value:** Der aktuelle Wert des Attributs. Muss zwischen Minimum und Maximum (Die Min und Max Werte sind jeweils eingeschlossen) liegen.
 - **target_value:** Der Zielwert für das Attribut. Das ist der Wert der verändert wird. Nach erfolgter Schaltung bzw. Aktualisierung des Wertes wird current_value von homee ebenfalls angepasst. Beispiel: Bei Veränderung der Temperatur dauert es etwas, bis das Thermostat die Änderung umgesetzt hat.
 - **last_value:** Der vorherige Wert des Attributs.
-- **unit:** Die Einheit, z.B. W, °C usw. Kann wie im Beispiel oben auch leer sein.
-- **step_value:** Schrittgröße bei Veränderung, z.B. 0,5 bei Temperaturen.
+- **unit:** Die Einheit, z.B. W, °C usw. Darf auch leer sein. Seit Version 0.7.0 muss die Einheit nicht mehr URL-kodiert werden.
+- **step_value:** Schrittgröße bei Veränderung, z.B. 0,5 °C bei Temperaturen.
 - **editable:** Gibt an, ob der Wert des Attributs verändert werden kann.
-- **type:** Der Attributtyp. Eine Liste möglichen Typen gibt es [hier](https://github.com/stfnhmplr/homee-api/blob/master/lib/enums.js).
 - **state:** Status des Attributs.
 - **last_changed:** Timestamp der letzten Änderung.
-- **changed_by:** Gibt an durch was die letzte Änderung erfolgt ist, z.B. User oder ein Homeegram.
+- **changed_by:** Gibt an durch was die letzte Änderung erfolgt ist, z.B. User oder ein Homeegramm.
 - **changed_by_id:** Die ID zum Attribut *changed_by*.
 - **based_on:** Gibt an wie die Datenabfrage erfolgt, sollte für virtuelle Geräte immer 1 sein.
 - **data:** Ein Text.
+
+```json
+{
+    "state": 1,
+    "instance": 0,
+    "minimum": 0,
+    "maximum": 100,
+    "current_value": 0,
+    "target_value": 0,
+    "last_value": 0,
+    "data": "",
+    "unit": "%",
+    "step_value": 1,
+    "editable": 1,
+    "last_changed": 1599456145,
+    "changed_by": 1,
+    "changed_by_id": 0,
+    "based_on": 1,
+    "options": []
+}
+```
+Beispiel für eine gültige Konfiguration im JSON-Schema.
 
 ## Anmelden der Geräte in homee
 Zur Anmeldung der Geräte ist nur der Brain-Cube erforderlich. Die virtuellen Geräte werden über die homee-in-homee Integration (unter dem Funkstandard WLAN) eingebunden. Nach der Auswahl von homee-in-homee werden die oben vergebenen Daten, bestehend aus der homee ID, dem Benutzernamen und dem Passwort abgefragt.
@@ -143,7 +138,6 @@ Mit Version 0.6.0 kann auch das Data-Attribut zur Laufzeit geändert werden. Daz
   }
 }
 ```
-
 
 ## Speichern von Daten
 Mit Version 0.5.0 lassen sich optional einige Daten der Attribute persistieren. In Node-RED erfolgen die Änderungen (z.B. Attributänderungen bei einem virtuellen Gerät) als Standard nur im Speicher und gehen so bei einem Deploy oder einem Neustart von Node-RED verloren.
