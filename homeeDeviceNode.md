@@ -71,8 +71,8 @@ Wird ein virtuelles Gerät von homee geschaltet, gibt der Node des Geräts eine 
 
 ```json
 {
-	"attributeId": 10,
-	"targetValue": 1
+  "attributeId": 10,
+  "targetValue": 1
 }
 ```
 
@@ -86,8 +86,8 @@ Das senden von Änderungen erfordert den Versand einer Nachricht mit einem Paylo
 ```JSON
 {
   "attribute": {
-  	"id": 10,
-  	"value": 1
+    "id": 10,
+    "value": 1
   }
 }
 ```
@@ -103,16 +103,14 @@ Mit Version 0.5.0 ist es möglich, mehrere Attribute gleichzeitig zu ändern. Da
 
 ```JSON
 {
-  "attributes": [
-    {
-      "id": 10,
-      "value": 0
-    },
-    {
-      "id": 11,
-      "value": 250
-    }
-  ]
+  "attributes": [{
+    "id": 10,
+    "value": 0
+  },
+  {
+    "id": 11,
+    "value": 250
+  }]
 }
 ```
 
@@ -121,7 +119,7 @@ Der Status eines Geräts kann verschiedene Werte annehmen. Mit Version 0.4.0 des
 
 ```JSON
 {
-	"state": 1
+  "state": 1
 }
 ```
 
@@ -131,10 +129,10 @@ Diese Nachricht, ebenfalls im JSON Format, wird auch an den homee Device Node ve
 Mit Version 0.6.0 kann auch das Data-Attribut zur Laufzeit geändert werden. Dazu ist eine Nachricht mit folgender Syntax notwendig:
 ```JSON
 {
-	"attribute": {
-		"id": 10,
+  "attribute": {
+    "id": 10,
     "data": "content",
-		"value": 1
+    "value": 1
   }
 }
 ```
