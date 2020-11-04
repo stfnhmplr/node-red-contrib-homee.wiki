@@ -19,6 +19,8 @@ Jedes virtuelle Gerät verfügt über verschiedene Eigenschaften (Attribute), we
 
 Die Attribute werden seit Version 0.7.0 über eine Liste verwaltet. Zunächst muss dem Attribut eine eindeutige ID zugewiesen werden. Über ein Dropdown Menü wird anschließend der gewünschte Attributtyp gewählt. Nach der Auswahl versucht das Plugin ein passendes Attribut-Template zu finden, aus welchem die restlichen Werte vorausgewählt werden. Wird kein Template gefunden, erscheint ein entsprechender Hinweis.
 
+Die Reihenfolge der Attribute lässt sich seit Version 0.8.0 per Drag&Drop sortieren. Die IDs werden dabei angepasst.
+
 Über den *Expertenmodus* (das Stiftsymbol) können die vorgeschlagenen Werte des Attributs abgeändert werden. Dazu öffnet sich ein Editor, in dem die Parameter im JSON-Format angegeben werden können.
 
 - **instance:** Die Instanz ist meistens 0. Bei Geräten mit mehrere Attributen eines Typs (z.B. zwei An/Aus Schalter bei einem Double-Switch) muss die Instanz hochgezählt werden.
@@ -36,6 +38,7 @@ Die Attribute werden seit Version 0.7.0 über eine Liste verwaltet. Zunächst mu
 - **changed_by_id:** Die ID zum Attribut *changed_by*.
 - **based_on:** Gibt an wie die Datenabfrage erfolgt, sollte für virtuelle Geräte immer 1 sein.
 - **data:** Ein Text.
+- **name:** Ein Text. Optional kann der Standardname des Attributs umbenannt werden. Erfordert Version 0.8.0 dieses Plugins und Version 2.3.0 in homee.
 
 ```json
 {
@@ -47,6 +50,7 @@ Die Attribute werden seit Version 0.7.0 über eine Liste verwaltet. Zunächst mu
     "target_value": 0,
     "last_value": 0,
     "data": "",
+    "name": "",
     "unit": "%",
     "step_value": 1,
     "editable": 1,
@@ -96,8 +100,6 @@ Diese Nachricht kann z.B. über einen Inject-Node oder aus einer Funktion an den
 
 Im obigen Beispiel wird dem Attribut mit der ID 10 der Wert 1 zugewiesen.
 
-**Hinweis:** Die alte Syntax im Format `{ "id": 10, "value": 1 }` wird aktuell auch noch unterstützt, aber in einer der nächsten Versionen entfernt.
-
 ### Mehrere Attribute gleichzeitig ändern
 Mit Version 0.5.0 ist es möglich, mehrere Attribute gleichzeitig zu ändern. Dazu muss die an den Device-Node gesandte Nachricht wie folgt aufgebaut sein.
 
@@ -136,6 +138,7 @@ Mit Version 0.6.0 kann auch das Data-Attribut zur Laufzeit geändert werden. Daz
   }
 }
 ```
+Mit Version 0.8.0 kann auf das mitsenden eines Wertes für `value` verzichtet werden.
 
 ## Speichern von Daten
 Mit Version 0.5.0 lassen sich optional einige Daten der Attribute persistieren. In Node-RED erfolgen die Änderungen (z.B. Attributänderungen bei einem virtuellen Gerät) als Standard nur im Speicher und gehen so bei einem Deploy oder einem Neustart von Node-RED verloren.
