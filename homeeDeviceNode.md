@@ -167,3 +167,8 @@ Das Speichern der Zustände in Docker und ioBroker funktioniert bis zur Node-RED
   [{"id":"160af036.51897","type":"inject","z":"543e0450.b46e2c","name":"","topic":"","payload":"","payloadType":"date","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":180,"y":360,"wires":[["cf6c0df5.4c121"]]},{"id":"cf6c0df5.4c121","type":"exec","z":"543e0450.b46e2c","command":"kill -SIGINT 1","addpay":true,"append":"","useSpawn":"false","timer":"","oldrc":false,"name":"Node-RED Shutdown","x":380,"y":360,"wires":[[],[],[]]}]
   ```
   Die Zahl `1` am Ende des Befehls muss ggf. durch die richtige Prozess-ID ersetzt werden. Diese findet man z.B. mit dem Unix-Befehl `top`.
+
+## Anpassung des Status Text
+Mit Hilfe des Feldes **Status Template** kann der Status Text unterhalb des Nodes angepasst werden. Um auch die Werte von Attributen anzeigen zu können, wird eine Template-Syntax (`{{ #[Attribut-ID].[Eigenschaft] }}`) verwendet.
+
+`Aktuell: {{ #1.current_value }}{{ #1.unit }}` gibt z.B. folgenden Status aus: `Aktuell: 5°C`.
