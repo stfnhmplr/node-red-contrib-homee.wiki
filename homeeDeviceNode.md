@@ -12,7 +12,8 @@ Die übrigen Felder:
 - **Node-ID:** Die Node-ID ist eine Zahl größer 0. Bei der Anlage von mehreren Geräten darf diese ID innerhalb des virtuellen homees nur einmalig verwendet werden. Seit Version 0.5.0 kann die Node-ID zusätzlich im Titel des Nodes angezeigt werden.
 - **Profile:** Das Profil ist der Gerätetyp des virtuellen Gerätes. Hier ist eine Liste mit sämtlichen bekannten Geräten hinterlegt.
 - **Icon:** Wie beim Profil kann hier aus einer Liste ein Icon für das Gerät gewählt werden. Bei der Wahl von *default* wird das Standard-Icon für den Gerätetyp verwendet.
-- **Attributes:** Die Attribute bilden die Eigenschaften des Geräts ab. Dies ist der aufwendigste Teil der Konfiguration. Hier empfiehlt es sich auf die vielen Beispiele im [deutschsprachigen Forum](https://community.hom.ee) bzw. im extra dafür eingerichteten [Github Repository](https://github.com/homeean/node-red-contrib-homee-flows) zurückzugreifen. Die Attribute folgen einem festen Schema, welches nachfolgend erläutert wird.
+- **Attributes:** Die Attribute bilden die Eigenschaften des Geräts ab. Dies ist der aufwendigste Teil der Konfiguration. Hier empfiehlt es sich auf die vielen Beispiele im [deutschsprachigen Forum](https://community.hom.ee) bzw. im extra dafür eingerichteten [Github Repository](https://github.com/homeean/node-red-contrib-homee-flows) zurückzugreifen. Die Attribute folgen einem festen Schema, welches im nächsten Abschnitt erläutert wird.
+- **Access-Token** Der Access Token dient zur Anmeldung des physischen homees am virtuellen homee. Er wird automatisch erzeugt. Falls es Probleme mit der Anmeldung gibt, die auf einen abgelaufenen Token hindeuten, kann der Token hier erneuert werden. Anschließend ist eine übernahme der Änderungen (Deploy) notwendig. Die Funktion steht mit Version 0.10.0 zur Verfügung.
 
 ## Attribute
 Jedes virtuelle Gerät verfügt über verschiedene Eigenschaften (Attribute), welche die Funktion bestimmen. So hat ein Temperatursensor z.B. ein Attribut *Temperatur* und ein Schalter das Attribut *An/Aus*. Ein Gerät kann mehrere Attribute haben. Ein schaltbarer Zwischenstecker hat z.B. neben dem *An/Aus* Attribut noch ein Attribut *Aktueller Verbrauch*.
@@ -116,6 +117,27 @@ Mit Version 0.5.0 ist es möglich, mehrere Attribute gleichzeitig zu ändern. Da
 }
 ```
 
+### Aktuellen Wert und Zielwert einzeln ändern
+Während bei obiger Syntax Zielwert (targetValue) und aktueller Wert (currentValue) unmittelbar geändert werden, ist es in Ausnahmefällen notwendig, dass der aktuelle Wert und der Zielwert einzeln geändert werden müssen. Ab Version 0.10.0 ist dies mit folgender Syntax möglich.
+
+```JSON
+{
+  "attribute": {
+    "id": 10,
+    "currentValue": 1
+  }
+}
+```
+
+```JSON
+{
+  "attribute": {
+    "id": 10,
+    "targetValue": 1
+  }
+}
+```
+
 ### Änderung des Gerätestatus
 Der Status eines Geräts kann verschiedene Werte annehmen. Mit Version 0.4.0 des Plugins kann der State des Plugins mit Hilfe einer Nachricht verändert werden.
 
@@ -159,7 +181,6 @@ contextStorage: {
 Durch den Wert `localfilesystem` werden die Zustände alle 30 Sekunden auf den Speicher (z.B. die SD-Karte) geschrieben und stehen auch nach einem Neustart wieder zur Verfügung. Weitere Informationen und Konfigurationsparameter findet man in der [Node-RED Dokumentation](https://nodered.org/docs/api/context/store/localfilesystem).
 
 ### Speicher mit ioBroker und Docker
-
 Das Speichern der Zustände in Docker und ioBroker funktioniert bis zur Node-RED Version `1.1` nicht ohne weiteres. Folgende Workarounds können genutzt werden:
 - Der Docker Container in dem Node-RED läuft muss mit `docker kill --signal=SIGINT <container>` beendet werden, damit der Speichervorgang ausgeführt wird. `<container>` muss dabei durch den richtigen Containernamen oder die Container-ID ersetzt werden.
 - Ihr legt einen Flow zur Beendigung von Node-RED an und startet erst im Anschluss den Container neu.
